@@ -100,8 +100,8 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-10 mb-8 pb-10">
-          <a href="/" className="logo reveal-up">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-10 mb-8 pb-10">
+          <a href="/legacy/" className="logo reveal-up">
             <img
               src={logo}
               width={40}
@@ -111,9 +111,10 @@ const Footer = () => {
             />
           </a>
 
-          <p className="text-sm reveal-up text-zinc-500">
+          <p className="order-last w-full text-sm reveal-up text-zinc-500 sm:order-none sm:w-auto">
             © Copyright 2026. Wonjae Kim. All rights reserved.
           </p>
+          <a href="/" className="btn btn-secondary reveal-up">Current version</a>
         </div>
       </div>
     </footer>

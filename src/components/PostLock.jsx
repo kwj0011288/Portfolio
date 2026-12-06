@@ -23,13 +23,18 @@ const COPY = {
   },
 };
 
-const PostLock = ({ slug, onUnlock }) => {
+const PostLock = ({ slug, onUnlock, renderSubmit }) => {
   const { language } = useLanguage();
   const text = COPY[language] || COPY.en;
 
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [checking, setChecking] = useState(false);
+  const submit = {
+    type: "submit",
+    disabled: checking || password.length === 0,
+    children: checking ? text.checking : text.submit,
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -87,15 +92,12 @@ const PostLock = ({ slug, onUnlock }) => {
           className="flex-1 rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm text-zinc-900 outline-none transition-colors placeholder:text-zinc-400 focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:focus:border-zinc-500"
           placeholder={text.label}
         />
-        <button
-          type="submit"
-          disabled={checking || password.length === 0}
-          // Disabled uses its own solid colors rather than a low opacity, which
-          // washed the dark light-mode button out against the panel.
-          className="rounded-full bg-zinc-900 px-5 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:text-zinc-500 disabled:shadow-none dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white dark:disabled:bg-zinc-700 dark:disabled:text-zinc-400"
-        >
-          {checking ? text.checking : text.submit}
-        </button>
+        {renderSubmit ? renderSubmit(submit) : (
+          <button
+            {...submit}
+            className="rounded-full bg-zinc-900 px-5 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:text-zinc-500 disabled:shadow-none dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white dark:disabled:bg-zinc-700 dark:disabled:text-zinc-400"
+          />
+        )}
       </form>
 
       {error && (
@@ -110,6 +112,7 @@ const PostLock = ({ slug, onUnlock }) => {
 PostLock.propTypes = {
   slug: PropTypes.string.isRequired,
   onUnlock: PropTypes.func.isRequired,
+  renderSubmit: PropTypes.func,
 };
 
 export default PostLock;

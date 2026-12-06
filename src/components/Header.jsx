@@ -5,7 +5,7 @@ import Navbar from './Navbar';
 import ThemeToggle from './ThemeToggle';
 import resumePDF from '../assets/Wonjae Kim Resume.pdf';
 import { useState, useRef } from 'react';
-const Header = () => {
+const Header = ({ blogRoute }) => {
     const [navOpen, setNavOpen] = useState(false);
     const menuBtnRef = useRef(null);
     return (
@@ -13,12 +13,12 @@ const Header = () => {
             <div className='max-w-screen-2xl w-full mx-auto px-4 flex items-center justify-between md:px-6'>
                 <div className="flex min-w-0 items-center gap-3 md:gap-6">
                     <h1 className="flex shrink-0 items-center">
-                        <a href="/" className='logo'>
+                        <a href="/legacy/" className='logo'>
                             <img src={logo} width={36} height={36} alt="Wonjae Kim" />
                         </a>
                     </h1>
                     <div className="relative flex items-center self-stretch md:static md:self-auto">
-                        <Navbar navOpen={navOpen} setNavOpen={setNavOpen} menuButtonRef={menuBtnRef} />
+                        <Navbar blogRoute={blogRoute} navOpen={navOpen} setNavOpen={setNavOpen} menuButtonRef={menuBtnRef} />
                     </div>
                 </div>
                 <div className="flex shrink-0 items-center justify-end gap-2 md:gap-3">

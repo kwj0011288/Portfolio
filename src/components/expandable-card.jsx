@@ -69,19 +69,21 @@ export function ExpandableCard({ children, transition }) {
 }
 
 export const ExpandableCardBody = forwardRef(function ExpandableCardBody(
-    { children, className, ...props },
+    { children, className, onClick, ...props },
     ref
 ) {
     const { isOpen, setIsOpen, uniqueId } = useExpandableCardContext();
 
-    const handleClick = useCallback(() => {
+    const handleClick = (event) => {
+        onClick?.(event);
         setIsOpen(true);
-    }, [setIsOpen]);
+    };
 
     return (
         <motion.div
             ref={ref}
             data-slot="expandable-card-body"
+            data-drag-guard=""
             className={cn(
                 "relative cursor-pointer select-none rounded-2xl shadow-sm",
                 className
@@ -278,6 +280,7 @@ ExpandableCard.propTypes = {
 ExpandableCardBody.propTypes = {
     children: PropTypes.node,
     className: PropTypes.string,
+    onClick: PropTypes.func,
 };
 
 ExpandableCardContent.propTypes = {

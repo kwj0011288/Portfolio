@@ -36,6 +36,14 @@ body {
   overflow-x: clip;
 }
 
+html:has(.v1-page) {
+  scroll-padding-top: 80px;
+}
+
+.v1-page :is(img, a[href]) {
+  -webkit-user-drag: none;
+}
+
 .dark html,
 .dark body {
   @apply bg-zinc-900 text-zinc-50;

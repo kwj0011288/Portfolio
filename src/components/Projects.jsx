@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 import ProjectCard from "./Projectcard";
 import august from "../assets/projects/august.png";
 import coupleai from "../assets/projects/coupleai.png";
@@ -104,7 +105,7 @@ export const projects = [
   },
 ];
 
-const Projects = () => {
+const Projects = ({ onProjectOpen }) => {
   return (
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
@@ -117,12 +118,14 @@ const Projects = () => {
         </p>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
-            <ProjectCard key={index} {...project} classes="project-reveal" />
+            <ProjectCard key={index} {...project} onOpen={onProjectOpen} classes="project-reveal" />
           ))}
         </div>
       </div>
     </section>
   );
 };
+
+Projects.propTypes = { onProjectOpen: PropTypes.func };
 
 export default Projects;

@@ -24,7 +24,7 @@ const PROSE_CLASSES =
   "prose-pre:bg-zinc-900 prose-pre:text-zinc-100 dark:prose-pre:bg-zinc-950 prose-pre:ring-1 prose-pre:ring-zinc-800 prose-pre:rounded-xl " +
   "prose-table:text-sm prose-th:text-zinc-700 dark:prose-th:text-zinc-300";
 
-const BlogPost = ({ slug }) => {
+const BlogPost = ({ slug, indexHref = "#/blog", indexLabel = "blog", indexControl, languageControl, renderUnlock }) => {
   const post = posts.find((p) => p.slug === slug);
   const { language } = useLanguage();
 
@@ -52,9 +52,11 @@ const BlogPost = ({ slug }) => {
       <section className="section min-h-[70vh]">
         <div className="container">
           <p className="text-zinc-400">Post not found.</p>
-          <a href="#/blog" className="btn btn-secondary mt-6 inline-flex">
-            Back to blog
-          </a>
+          {indexControl === undefined ? (
+            <a href={indexHref} className="btn btn-secondary mt-6 inline-flex">
+              Back to {indexLabel}
+            </a>
+          ) : indexControl}
         </div>
       </section>
     );
@@ -63,18 +65,20 @@ const BlogPost = ({ slug }) => {
   return (
     <section className="section min-h-[70vh]">
       <div className="container max-w-[70ch]">
-        <a
-          href="#/blog"
-          className="text-sm font-semibold text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-        >
-          ← Back to blog
-        </a>
+        {indexControl === undefined ? (
+          <a
+            href={indexHref}
+            className="text-sm font-semibold text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            ← Back to {indexLabel}
+          </a>
+        ) : indexControl}
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className={`flex flex-wrap items-center justify-between gap-3 ${indexControl === null ? '' : 'mt-6'}`}>
           <span className="block font-sans text-sm font-normal tracking-normal text-zinc-500 dark:text-zinc-400">
             {formatDate(post.date)}
           </span>
-          <LanguageToggle />
+          {languageControl === undefined ? <LanguageToggle /> : languageControl}
         </div>
         <h1 className="headline-2 mt-2 mb-6" lang={language}>
           {title}
@@ -94,7 +98,7 @@ const BlogPost = ({ slug }) => {
         )}
 
         {locked && !decrypted ? (
-          <PostLock slug={slug} onUnlock={setDecrypted} />
+          <PostLock slug={slug} onUnlock={setDecrypted} renderSubmit={renderUnlock} />
         ) : (
           <>
             {bodyLanguage !== language && (
@@ -117,6 +121,11 @@ const BlogPost = ({ slug }) => {
 
 BlogPost.propTypes = {
   slug: PropTypes.string.isRequired,
+  indexHref: PropTypes.string,
+  indexLabel: PropTypes.string,
+  indexControl: PropTypes.node,
+  languageControl: PropTypes.node,
+  renderUnlock: PropTypes.func,
 };
 
 export default BlogPost;

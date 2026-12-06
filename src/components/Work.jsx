@@ -43,7 +43,7 @@ export const workItem = [
     ],
 
     tech: ["Python", "OCR", "LLM", "Celery", "Redis", "PostgreSQL"],
-    startDate: "June 2025",
+    startDate: "Jun 2025",
     endDate: "Present",
   },
   {

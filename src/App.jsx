@@ -19,12 +19,13 @@ import {
   readStoredLanguage,
   storeLanguage,
 } from "./lib/language";
+import { useAssetDragGuard } from "./lib/useAssetDragGuard";
 
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { createContext, useState, useEffect, useLayoutEffect } from "react";
+import { createContext, useState, useEffect, useLayoutEffect, useRef } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -33,6 +34,8 @@ export const ThemeContext = createContext();
 
 const App = () => {
   const siteUrl = "https://kimwonjae.com";
+  const previousDesignUrl = `${siteUrl}/legacy/`;
+  const dragGuard = useAssetDragGuard();
   const [theme, setTheme] = useState(() => {
     // Check for stored preference or use system preference
     const savedTheme = localStorage.getItem("theme");
@@ -55,8 +58,6 @@ const App = () => {
   }, [theme]);
 
   useEffect(() => {
-    document.title = "Wonjae Kim";
-
     const ensureMeta = (selector, attributes) => {
       let element = document.head.querySelector(selector);
       if (!element) {
@@ -101,7 +102,7 @@ const App = () => {
     });
     ensureMeta('meta[property="og:url"]', {
       property: "og:url",
-      content: `${siteUrl}/`,
+      content: previousDesignUrl,
     });
     ensureMeta('meta[name="twitter:title"]', {
       name: "twitter:title",
@@ -114,7 +115,7 @@ const App = () => {
     });
     ensureLink('link[rel="canonical"]', {
       rel: "canonical",
-      href: `${siteUrl}/`,
+      href: previousDesignUrl,
     });
 
     const structuredData = {
@@ -165,8 +166,8 @@ const App = () => {
         },
         {
           "@type": "ProfilePage",
-          "@id": `${siteUrl}/#profile-page`,
-          url: `${siteUrl}/`,
+          "@id": `${previousDesignUrl}#profile-page`,
+          url: previousDesignUrl,
           name: "Wonjae Kim",
           isPartOf: {
             "@id": `${siteUrl}/#website`,
@@ -222,7 +223,7 @@ const App = () => {
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify(structuredData);
-  }, [siteUrl]);
+  }, [siteUrl, previousDesignUrl]);
 
   const toggleTheme = () => {
     setTheme((prevTheme) => (prevTheme === "dark" ? "light" : "dark"));
@@ -247,6 +248,15 @@ const App = () => {
   }, []);
 
   const blogMatch = route.match(/^#\/blog(?:\/(.+))?$/);
+  const blogRoute = Boolean(blogMatch);
+  const blogSlug = blogMatch?.[1];
+  const wasBlogRoute = useRef(null);
+
+  const markProjectSection = () => {
+    if (window.location.hash === "#projects") return;
+    window.history.replaceState(window.history.state, "", "#projects");
+    setRoute("#projects");
+  };
 
   useEffect(() => {
     const media = window.matchMedia(
@@ -279,12 +289,18 @@ const App = () => {
   }, []);
 
   useLayoutEffect(() => {
-    if (!route.startsWith("#/blog")) return;
-
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-  }, [route]);
+    if (blogRoute) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    } else {
+      document.title = "Wonjae Kim | Legacy version";
+      // Initial deep links and blog-to-section links need the target to mount first.
+      if (wasBlogRoute.current !== false && route) {
+        const section = document.getElementById(route.slice(1));
+        section?.scrollIntoView({ behavior: "instant" });
+      }
+    }
+    wasBlogRoute.current = blogRoute;
+  }, [blogRoute, route]);
 
   useGSAP(() => {
     const media = gsap.matchMedia();
@@ -346,33 +362,29 @@ const App = () => {
     );
 
     return () => media.revert();
-  }, { dependencies: [route], revertOnUpdate: true });
+  }, { dependencies: [blogRoute, blogSlug], revertOnUpdate: true });
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
       <LanguageContext.Provider value={{ language, setLanguage }}>
-        <Header />
-        <main>
-          {blogMatch ? (
-            blogMatch[1] ? (
-              <BlogPost slug={blogMatch[1]} />
+        <div className="v1-page" {...dragGuard}>
+          <Header blogRoute={blogRoute} />
+          <main>
+            {blogRoute ? (
+              blogSlug ? <BlogPost slug={blogSlug} /> : <Blog />
             ) : (
-              <Blog />
-            )
-          ) : (
-            <>
-              <Hero />
-              {/* <About /> */}
-              {/* <PersonalStatement /> */}
-              <Skill />
-              <Work />
-              <Projects />
-              <BlogSection />
-              <Contact />
-            </>
-          )}
-        </main>
-        <Footer />
+              <>
+                <Hero />
+                <Skill />
+                <Work />
+                <Projects onProjectOpen={markProjectSection} />
+                <BlogSection />
+                <Contact />
+              </>
+            )}
+          </main>
+          <Footer />
+        </div>
       </LanguageContext.Provider>
     </ThemeContext.Provider>
   );

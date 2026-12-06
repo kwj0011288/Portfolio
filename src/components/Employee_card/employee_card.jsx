@@ -19,8 +19,6 @@ extend({ MeshLineGeometry, MeshLineMaterial });
 const TAG_GLB =
   "https://assets.vercel.com/image/upload/contentful/image/e5382hct74si/5huRVDzcoDwnbgrKUo1Lzs/53b6dd7d6b4ffcdbd338fa60265949e1/tag.glb";
 
-useGLTF.preload(TAG_GLB);
-
 const segmentProps = {
   type: "dynamic",
   canSleep: true,
@@ -29,7 +27,7 @@ const segmentProps = {
   linearDamping: 2,
 };
 
-export default function EmployeeCard({ isMobile = false }) {
+export default function EmployeeCard({ isMobile = false, centered = false, preserveFrame = false, desktopLanyardExtension = 0 }) {
   const containerRef = useRef(null);
   const [inView, setInView] = useState(true);
   const [pageVisible, setPageVisible] = useState(() => !document.hidden);
@@ -100,7 +98,7 @@ export default function EmployeeCard({ isMobile = false }) {
         dpr={isMobile ? 1 : [1, 2]}
         frameloop={active ? "always" : "never"}
         resize={{ scroll: false }}
-        gl={{ alpha: true, antialias: !isMobile }}
+        gl={{ alpha: true, antialias: !isMobile, preserveDrawingBuffer: preserveFrame }}
         style={{ touchAction: "pan-y pinch-zoom" }}
         onCreated={({ gl, scene }) => {
           scene.background = null;
@@ -116,10 +114,12 @@ export default function EmployeeCard({ isMobile = false }) {
         >
           <Badge
             isLight={isLight}
+            centered={centered}
             isMobile={isMobile}
             active={active}
             reducedMotion={reducedMotion}
             nudge={nudge}
+            desktopLanyardExtension={desktopLanyardExtension}
           />
         </Physics>
         <Environment blur={0.75}>
@@ -159,14 +159,19 @@ export default function EmployeeCard({ isMobile = false }) {
 
 EmployeeCard.propTypes = {
   isMobile: PropTypes.bool,
+  centered: PropTypes.bool,
+  preserveFrame: PropTypes.bool,
+  desktopLanyardExtension: PropTypes.number,
 };
 
 function Badge({
   isLight = false,
+  centered,
   isMobile,
   active,
   reducedMotion,
   nudge,
+  desktopLanyardExtension,
 }) {
   const band = useRef(null);
   const fixed = useRef(null);
@@ -183,7 +188,8 @@ function Badge({
   const dir = new THREE.Vector3();
   const [dragged, drag] = useState(false);
   const [hovered, hover] = useState(false);
-  const ropeLength = isMobile ? 0.95 : 0.48;
+  const anchorX = centered ? 0 : isMobile ? 1.05 : 2.1;
+  const ropeLength = isMobile ? 0.95 : 0.48 + desktopLanyardExtension / 3;
   const bandSegments = isMobile ? 16 : 32;
   const bandPoints = useMemo(
     () => Array.from({ length: bandSegments + 1 }, () => new THREE.Vector3()),
@@ -373,7 +379,7 @@ function Badge({
 
   return (
     <>
-      <group position={isMobile ? [1.05, 3.35, 0] : [2.1, 3.3, 0]}>
+      <group position={[anchorX, isMobile ? 3.35 : 3.3, 0]}>
         <RigidBody ref={fixed} type="fixed" position={[0, 0, 0]} />
         <RigidBody
           position={startSettled ? [0.05, -ropeLength, 0] : [0.5, 0, 0]}

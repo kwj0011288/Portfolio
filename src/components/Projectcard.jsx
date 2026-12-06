@@ -128,6 +128,7 @@ const ProjectCard = ({
   brief,
   description,
   classes,
+  onOpen,
   confidential = false,
   isLive = false,
 }) => {
@@ -170,11 +171,14 @@ const ProjectCard = ({
     };
   }, [showModal]);
 
-  const openModal = () => setShowModal(true);
+  const openModal = () => {
+    onOpen?.();
+    setShowModal(true);
+  };
   const closeModal = () => setShowModal(false);
 
   const handleCardKeyDown = (e) => {
-    if (e.key === "Enter" || e.key === " ") {
+    if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
       e.preventDefault();
       openModal();
     }
@@ -197,7 +201,7 @@ const ProjectCard = ({
     <>
       <div className={`${classes} hidden md:block`}>
         <ExpandableCard>
-          <ExpandableCardBody className="group aspect-square cursor-pointer rounded-2xl border border-zinc-200/90 bg-zinc-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-zinc-700/80 dark:bg-zinc-900">
+          <ExpandableCardBody onClick={onOpen} className="group aspect-square cursor-pointer rounded-2xl border border-zinc-200/90 bg-zinc-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-zinc-700/80 dark:bg-zinc-900">
             <CardBodyContent imgSrc={imgSrc} title={title} status={status} />
           </ExpandableCardBody>
 
@@ -275,6 +279,7 @@ const ProjectCard = ({
       </div>
 
       <article
+        data-drag-guard=""
         className={`${classes} flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-zinc-200/90 bg-zinc-100/50 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-700/80 dark:bg-zinc-900/35 md:hidden`}
         onClick={openModal}
         onKeyDown={handleCardKeyDown}
@@ -458,6 +463,7 @@ ProjectCard.propTypes = {
   brief: PropTypes.string,
   description: PropTypes.string,
   classes: PropTypes.string,
+  onOpen: PropTypes.func,
   confidential: PropTypes.bool,
   isLive: PropTypes.bool,
 };

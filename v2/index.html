@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="canonical" href="https://kimwonjae.com/legacy/" />
+    <title>Wonjae Kim | Legacy version</title>
+  </head>
+  <body>
+    <script>
+      const { search, hash } = window.location;
+      const section = { '#home': '#about', '#blogs': '#blog' }[hash] ?? hash;
+      window.location.replace('/legacy/' + search + section);
+    </script>
+    <a href="/legacy/">Go to the legacy portfolio</a>
+  </body>
+</html>
