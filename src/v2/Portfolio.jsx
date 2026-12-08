@@ -35,7 +35,7 @@ function About({ onResume }) {
           <p className="v2-copy">I studied computer science at the University of Maryland. At Dentalmon, I build tools that help dental teams turn insurance documents into claims they can review and post.</p>
           <p className="v2-copy">I also build iPhone apps. Commute Wake works backward from your arrival time to tell you when to leave and when to wake up.</p>
           <div className="v2-about-links">
-            <PortfolioButton aria-haspopup="dialog" onClick={onResume}>Résumé</PortfolioButton>
+            <PortfolioButton aria-haspopup="dialog" onClick={onResume}>Resume</PortfolioButton>
             <GlassLink href="/blogs/">Blogs</GlassLink>
           </div>
         </div>

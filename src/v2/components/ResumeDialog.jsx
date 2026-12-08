@@ -24,22 +24,22 @@ export default function ResumeDialog({ open, onClose, trigger }) {
       open={open}
       onClose={close}
       trigger={trigger}
-      name="Résumé"
+      name="Resume"
       notice={<GlassToaster toaster={notify} gather={false} tint={0.94} optics={toastOptics} side="bottom" align="center" offset={24} maxVisible={1} />}
       actions={(
         <PortfolioButton asChild primary size="sm" layer={{ backdrop: '.v2-case-bar', optics: downloadOptics }} icon={<Download aria-hidden="true" />}>
           <a
             href={resume}
             download="Wonjae Kim Resume.pdf"
-            onClick={() => notify.success('Résumé download started', { id: 'resume-download' })}
+            onClick={() => notify.success('Resume download started', { id: 'resume-download' })}
           >
             Download PDF
           </a>
         </PortfolioButton>
       )}
     >
-      <DialogTitle className="v2-case-title">Résumé</DialogTitle>
-      <img className="v2-resume-preview" src={preview} alt="Preview of Wonjae Kim’s résumé. The original PDF is available using Download PDF." width="1376" height="1780" />
+      <DialogTitle className="v2-case-title">Resume</DialogTitle>
+      <img className="v2-resume-preview" src={preview} alt="Preview of Wonjae Kim’s resume. The original PDF is available using Download PDF." width="1376" height="1780" />
     </CaseWindow>
   );
 }

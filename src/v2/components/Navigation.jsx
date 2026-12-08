@@ -166,7 +166,7 @@ export default function Navigation({ onResume, modalOpen, caseSection }) {
   return (
     <header className="v2-header v2-wrap" data-glass-skip="">
       <div className="v2-header-left">
-        <PortfolioButton layer={{ live }} aria-haspopup="dialog" onClick={onResume}>Résumé</PortfolioButton>
+        <PortfolioButton layer={{ live }} aria-haspopup="dialog" onClick={onResume}>Resume</PortfolioButton>
       </div>
       <nav className="v2-header-tabs" aria-label="Portfolio sections">
         <GlassTabs
