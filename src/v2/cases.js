@@ -46,6 +46,7 @@ import ghostArena2 from './assets/ghost-arena2.webp';
 import teragotchiOnboard from './assets/teragotchi-onboard.webp';
 import teragotchiPet from './assets/teragotchi-pet.webp';
 import teragotchiHome from './assets/teragotchi-home.webp';
+import coupleCover from './assets/couple-cover.webp';
 import coupleLanding from './assets/couple-landing.webp';
 import coupleResult from './assets/couple-result.webp';
 import coupleLeaderboard from './assets/couple-leaderboard.webp';
@@ -427,10 +428,10 @@ const projectCards = [
     name: 'AI Couple Compatibility',
     sourceTitle: 'AI Couple Compatibility',
     year: 2025,
-    timeline: 'Nov 2024 – Jan 2026',
+    timeline: 'Dec 2024 – Feb 2025',
     color: '#f5ddea',
-    cover: coupleLanding,
-    coverType: 'phone',
+    cover: coupleCover,
+    coverType: 'full',
     description: 'An experimental image-classification app with React and Flutter interfaces.',
     sections: [
       {
