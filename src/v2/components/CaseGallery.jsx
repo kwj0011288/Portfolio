@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Lock } from 'lucide-react';
 import { useState } from 'react';
 import { GlassLayer } from './liquid-glass/glass-layer';
 import PortfolioButton from './PortfolioButton';
@@ -55,7 +55,7 @@ export function CaseActions({ item, className = '', live = false, inDetail = fal
 
 export function CaseTile({ item, onSelect, compact = false }) {
   const [hovered, setHovered] = useState(false);
-  const experience = item.experience;
+  const { detailsLocked, experience } = item;
   const Label = experience ? 'span' : 'h4';
   const hover = (event) => {
     if (event.pointerType === 'mouse' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setHovered(true);
@@ -84,13 +84,14 @@ export function CaseTile({ item, onSelect, compact = false }) {
           type="button"
           className="v2-cover-trigger"
           data-glass-skip=""
-          aria-label={`View ${item.name}`}
-          aria-haspopup="dialog"
-          onClick={(event) => onSelect(item, event.currentTarget)}
+          aria-label={detailsLocked ? `${item.name} details are locked` : `View ${item.name}`}
+          aria-haspopup={detailsLocked ? undefined : 'dialog'}
+          aria-disabled={detailsLocked}
+          onClick={detailsLocked ? undefined : (event) => onSelect(item, event.currentTarget)}
         >
           <span className="v2-cover-arrow" data-glass-host="" aria-hidden="true">
             <GlassLayer live={hovered} pull={false} tint={compact ? buttonTint : 0.72} blur={compact ? 0 : 1} optics={compact ? buttonOptics : arrowOptics} />
-            <ArrowUpRight />
+            {detailsLocked ? <Lock /> : <ArrowUpRight />}
           </span>
         </button>
         {!compact && <CaseActions item={item} className="v2-cover-actions" live={hovered} />}

@@ -216,10 +216,10 @@ export const contributions = {
       title: 'Navigation and case studies',
       body: 'I built the work and project detail views and fixed small-screen cards, navigation alignment, and scrolling in the original site.',
     },
-    blog: {
+    /* blog: {
       title: 'Bilingual blog',
       body: 'I built English and Korean reading views and added support for password-locked posts. The V2 Blogs page carries over those posts and groups them by year.',
-    },
+    }, */
     v2: {
       title: 'V2 gallery and Liquid Glass',
       body: 'I rebuilt the home page around the original interactive card, grouped work by year, and added image-led case studies, section tabs, and independent glass controls.',

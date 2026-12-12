@@ -13,7 +13,7 @@ const NAV_ITEMS = [
   { label: "Skills", link: "#skills" },
   { label: "Experience", link: "#work" },
   { label: "Projects", link: "#projects" },
-  { label: "Blog", link: "#blog" },
+  // { label: "Blog", link: "#blog" },
   { label: "Contact", link: "#contact" },
 ];
 

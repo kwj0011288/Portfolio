@@ -12,20 +12,20 @@ const aliases = {
   '/legacy': '/legacy/',
   '/v1': '/',
   '/v1/': '/',
-  '/blogs': '/blogs/',
+  '/blogs': '/',
   '/v2': '/legacy/',
-  '/v2/blogs': '/blogs/',
+  '/v2/blogs': '/',
 };
 const destination = aliases[pathname];
-const previousBlog = hash.match(/^#\/blog(?:\/(.+))?$/);
+// const previousBlog = hash.match(/^#\/blog(?:\/(.+))?$/);
 
 if (destination) {
-  const section = destination === '/legacy/' ? { '#home': '#about', '#blogs': '#blog' }[hash] ?? hash : hash;
+  const section = destination === '/legacy/' && hash === '#home' ? '#about' : hash;
   window.location.replace(`${destination}${search}${section}`);
-} else if (previousBlog) {
-  const slug = previousBlog[1];
-  window.location.replace(`/blogs/${search}${slug ? `#/${slug}` : ''}`);
+// } else if (previousBlog) {
+//   const slug = previousBlog[1];
+//   window.location.replace(`/blogs/${search}${slug ? `#/${slug}` : ''}`);
 } else {
-  if (hash === '#blog') window.history.replaceState(window.history.state, '', '#blogs');
+  // if (hash === '#blog') window.history.replaceState(window.history.state, '', '#blogs');
   createRoot(document.getElementById('root')).render(<Portfolio />);
 }

@@ -53,7 +53,7 @@ import coupleLeaderboard from './assets/couple-leaderboard.webp';
 import animalInference from './assets/animal-inference.webp';
 import portfolioV1 from './assets/portfolio-v1.webp';
 import portfolioHero from './assets/portfolio-hero.webp';
-import portfolioBlogs from './assets/portfolio-blogs.webp';
+// import portfolioBlogs from './assets/portfolio-blogs.webp';
 import portfolioWork from './assets/portfolio-work.webp';
 
 const image = (src, alt, caption, width, height, device) => ({ src, alt, caption, width, height, device });
@@ -82,6 +82,7 @@ const workCards = [
   {
     id: 'dentalmon',
     name: 'Dentalmon',
+    detailsLocked: true,
     employment: 'Full-time',
     year: 2025,
     color: '#12356a',
@@ -465,7 +466,7 @@ const projectCards = [
     sections: [
       {
         title: 'An interactive introduction',
-        body: 'I built the portfolio in React and Vite. The first version paired a personal introduction with an ID card that can be dragged and swung, then linked to my work and blog.',
+        body: 'I built the portfolio in React and Vite. The first version paired a personal introduction with an ID card that can be dragged and swung, then linked to my work.',
         images: [image(portfolioV1, 'First portfolio version showing the introduction and 3D ID card', 'Local capture of the original portfolio', 1320, 822)],
         notes: ['navigation'],
       },
@@ -474,11 +475,11 @@ const projectCards = [
         images: [image(portfolioWork, 'V2 Work gallery with Dentalmon and InZone cover art', 'Image-led work cards in V2', 1260, 667)],
         notes: ['v2'],
       },
-      {
+      /* {
         title: 'A home for past posts',
         images: [image(portfolioBlogs, 'Portfolio Blogs archive with the English and Korean controls', 'V2 Blogs archive', 1320, 825)],
         notes: ['blog'],
-      },
+      }, */
     ],
   },
   {

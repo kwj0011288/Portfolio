@@ -13,7 +13,7 @@ const sections = [
   { value: 'work', label: 'Work' },
   { value: 'projects', label: 'Projects' },
   { value: 'skills', label: 'Skills' },
-  { value: 'blogs', label: 'Blogs' },
+  // { value: 'blogs', label: 'Blogs' },
 ];
 
 const likedOptics = { ...buttonOptics, tintColor: '#fce2e9' };

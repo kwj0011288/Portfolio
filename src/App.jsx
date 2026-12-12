@@ -8,24 +8,24 @@ import Work from "./components/Work";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import PersonalStatement from "./components/PersonalStatement";
-import Blog from "./components/Blog";
-import BlogPost from "./components/BlogPost";
-import BlogSection from "./components/BlogSection";
+// import Blog from "./components/Blog";
+// import BlogPost from "./components/BlogPost";
+// import BlogSection from "./components/BlogSection";
 import { projects } from "./components/Projects";
 import { workItem } from "./components/Work";
 
-import {
+/* import {
   LanguageContext,
   readStoredLanguage,
   storeLanguage,
-} from "./lib/language";
+} from "./lib/language"; */
 import { useAssetDragGuard } from "./lib/useAssetDragGuard";
 
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { createContext, useState, useEffect, useLayoutEffect, useRef } from "react";
+import { createContext, useState, useEffect, useLayoutEffect } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -229,8 +229,7 @@ const App = () => {
     setTheme((prevTheme) => (prevTheme === "dark" ? "light" : "dark"));
   };
 
-  // Blog reading language. English is the default; the choice is remembered
-  // so it carries across posts.
+  /* Legacy blog language and routes are temporarily disabled.
   const [language, setLanguage] = useState(readStoredLanguage);
 
   useEffect(() => {
@@ -250,12 +249,11 @@ const App = () => {
   const blogMatch = route.match(/^#\/blog(?:\/(.+))?$/);
   const blogRoute = Boolean(blogMatch);
   const blogSlug = blogMatch?.[1];
-  const wasBlogRoute = useRef(null);
+  */
 
   const markProjectSection = () => {
     if (window.location.hash === "#projects") return;
     window.history.replaceState(window.history.state, "", "#projects");
-    setRoute("#projects");
   };
 
   useEffect(() => {
@@ -289,18 +287,10 @@ const App = () => {
   }, []);
 
   useLayoutEffect(() => {
-    if (blogRoute) {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    } else {
-      document.title = "Wonjae Kim | Legacy version";
-      // Initial deep links and blog-to-section links need the target to mount first.
-      if (wasBlogRoute.current !== false && route) {
-        const section = document.getElementById(route.slice(1));
-        section?.scrollIntoView({ behavior: "instant" });
-      }
-    }
-    wasBlogRoute.current = blogRoute;
-  }, [blogRoute, route]);
+    document.title = "Wonjae Kim | Legacy version";
+    const section = document.getElementById(window.location.hash.slice(1));
+    section?.scrollIntoView({ behavior: "instant" });
+  }, []);
 
   useGSAP(() => {
     const media = gsap.matchMedia();
@@ -362,30 +352,25 @@ const App = () => {
     );
 
     return () => media.revert();
-  }, { dependencies: [blogRoute, blogSlug], revertOnUpdate: true });
+  });
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      <LanguageContext.Provider value={{ language, setLanguage }}>
-        <div className="v1-page" {...dragGuard}>
-          <Header blogRoute={blogRoute} />
-          <main>
-            {blogRoute ? (
-              blogSlug ? <BlogPost slug={blogSlug} /> : <Blog />
-            ) : (
-              <>
-                <Hero />
-                <Skill />
-                <Work />
-                <Projects onProjectOpen={markProjectSection} />
-                <BlogSection />
-                <Contact />
-              </>
-            )}
-          </main>
-          <Footer />
-        </div>
-      </LanguageContext.Provider>
+      {/* <LanguageContext.Provider value={{ language, setLanguage }}> */}
+      <div className="v1-page" {...dragGuard}>
+        <Header blogRoute={false} />
+        <main>
+          {/* {blogRoute && (blogSlug ? <BlogPost slug={blogSlug} /> : <Blog />)} */}
+          <Hero />
+          <Skill />
+          <Work />
+          <Projects onProjectOpen={markProjectSection} />
+          {/* <BlogSection /> */}
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+      {/* </LanguageContext.Provider> */}
     </ThemeContext.Provider>
   );
 };

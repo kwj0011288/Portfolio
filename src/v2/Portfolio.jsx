@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { BlogSection } from './BlogArchive';
+// import { BlogSection } from './BlogArchive';
 import Navigation from './components/Navigation';
 import AboutPhotos from './components/AboutPhotos';
 import GlassLink from './components/GlassLink';
@@ -36,7 +36,7 @@ function About({ onResume }) {
           <p className="v2-copy">I also build iPhone apps. Commute Wake works backward from your arrival time to tell you when to leave and when to wake up.</p>
           <div className="v2-about-links">
             <PortfolioButton aria-haspopup="dialog" onClick={onResume}>Resume</PortfolioButton>
-            <GlassLink href="/blogs/">Blogs</GlassLink>
+            {/* <GlassLink href="/blogs/">Blogs</GlassLink> */}
           </div>
         </div>
         <AboutPhotos />
@@ -111,7 +111,7 @@ export default function Portfolio() {
         <CaseGallery id="work" title="Work" items={workCases} onSelect={openCase} />
         <CaseGallery id="projects" title="Projects" items={projectCases} onSelect={openCase} />
         <Skills />
-        <BlogSection />
+        {/* <BlogSection /> */}
       </main>
       <footer>
         <Contact />

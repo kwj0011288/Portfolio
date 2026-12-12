@@ -646,6 +646,9 @@ html.light body:has(.v2-page) {
   inset: 0;
   width: 100%;
   border-radius: inherit;
+}
+
+.v2-cover-trigger:not([aria-disabled='true']) {
   cursor: pointer;
 }
 
@@ -1191,7 +1194,7 @@ html.light body:has(.v2-page) {
   }
 
   .v2-cover:hover .v2-cover-light { opacity: 1; }
-  .v2-cover:has(.v2-cover-trigger:active) { scale: 0.985; }
+  .v2-cover:has(.v2-cover-trigger:not([aria-disabled='true']):active) { scale: 0.985; }
 }
 
 @media (max-width: 767px) {

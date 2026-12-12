@@ -1,0 +1,3 @@
+name = "portfolio_frontend"
+description = "Implements requested changes in the portfolio website."
+developer_instructions = "Trace the live Portfolio entry point before editing. Match existing UI conventions and keep changes limited to the assigned request. Verify the affected mobile and desktop paths."
